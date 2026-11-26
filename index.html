@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>~</title>
+</head>
+<body>
+
+    <style>
+
+        .main { 
+            display: flex;
+            justify-content:space-evenly;
+            align-items: center;
+
+        }
+
+        .right-side {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+    </style>
+
+    <div class="main">
+
+        <div class="left-side">
+            <table id="register-table" border="1">
+                <tr>
+                    <th>register</th>
+                    <th>unsigned value</th>
+                    <th>signed value</th>
+                    <th>note</th>
+                </tr>
+                <tr>
+                    <td>A</td>
+                    <td id="reg-a">0</td>
+                    <td id="reg-a-unsigned">0</td>
+                    <td id="reg-a-note">∅</td>
+                </tr>
+                <tr>
+                    <td>B</td>
+                    <td id="reg-b">0</td>
+                    <td id="reg-b-unsigned">0</td>
+                    <td id="reg-b-note">∅</td>
+                </tr>
+                <tr>
+                    <td>PC</td>
+                    <td id="reg-pc">0</td>
+                </tr>
+                <tr>
+                    <td>carry flag</td>
+                    <td id="reg-carry">0</td>
+                </tr>
+            </table>
+
+            <br>
+
+            <input type="text" id="rom-input" placeholder="enter program (comma-separated hex values)" size="50">
+            <br><br>
+            <!-- <button type="button" onclick="runProgram()">run program</button> -->
+            <button type="button" onclick="setRom()" style="color: blue">load program</button>
+            <button type="button" onclick="runClockCycle()" style="color: green">run clock cycle</button>
+            <button type="button" onclick="reset()" style="color: red">reset</button>
+            <button type="button" onclick="saveProgram()" style="color: purple">save program</button>
+
+        </div>
+
+    <div class="right-side">
+        <img src="cirkel_a.webp" alt="" width="300" height="300">
+        <table id="instruction-table" border="1">
+            <tr>
+                <th>instr.</th>
+                <th>opcode</th>
+                <th>description</th>
+            </tr>
+            <tr>
+                <td>lda #value</td>
+                <td>0</td>
+                <td>load reg A with value</td>
+            </tr>
+            <tr>
+                <td>ldb #value</td>
+                <td>1</td>
+                <td>load reg B with value</td>
+            </tr>
+            <tr>
+                <td>shla       </td>
+                <td>2</td>
+                <td>shift reg A left with 1 bit</td>
+            </tr>
+            <tr>
+                <td>shra       </td>
+                <td>3</td>
+                <td>shift reg A right with 1 bit</td>
+            </tr>
+            <tr>
+                <td>mab        </td>
+                <td>4</td>
+                <td>move the value of reg A to reg B</td>
+            </tr>
+            <tr>
+                <td>addab      </td>
+                <td>5</td>
+                <td>add A to B and store the result in reg A</td>
+            </tr>
+            <tr>
+                <td>nota       </td>
+                <td>6</td>
+                <td>complement reg A</td>
+            </tr>
+            <tr>
+                <td>jc #value  </td>
+                <td>7</td>
+                <td>jump to address = value if carry flag is set</td>
+            </tr>
+        </table>
+    </div>
+        
+    </div>
+
+
+    
+    <script src="http://unpkg.com/tone"></script>
+    <script src="script.js"></script>
+    
+</body>
+</html>
