@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>compiler</title>
+    <style>
+        body { 
+            display: flex;
+            justify-content:space-evenly;
+            align-items:center;
+            flex-direction: column;
+        }
+
+        table {
+            border: 1px solid black;
+            padding: 1vw;
+        }
+
+        td {
+            border: 1px solid black;
+            padding: 2vw;
+        }
+    </style>
+</head>
+<body>
+
+    <p>expression input</p>
+    <!-- <input type="text" id="input" size="50" value="12 * 2 + 8 - 16"> -->
+    <!-- <input type="text" id="input" size="50" value="- 16 + 8 * 2 12"> -->
+    <input type="text" id="input" size="50" value="+ 2 12">
+    <br><br>
+    <button type="button" onclick="compile()" style="color: blue">compile expression</button>
+    <br><br>
+    <p id="output"></p>
+    <br><br>
+    <table>
+        <tr>
+            <th>
+                <p>instructions:</p>
+            </th>
+        </tr>
+        <tr>
+            <td>
+                <p id="instruction_list"></p>
+            </td>
+        </tr>
+    </table>
+    <br><br>
+
+    <script>
+        const operators = {
+            '^': {
+                prec: 4,
+                assoc: 'right',
+            },
+            '*': {
+                prec: 3,
+                assoc: 'left',
+            },
+            '/': {
+                prec: 3,
+                assoc: 'left',
+            },
+            '+': {
+                prec: 2,
+                assoc: 'left',
+            },
+            '-': {
+                prec: 2,
+                assoc: 'left',
+            },
+        };
+
+        function tokenizer(input) {
+
+            const wordRegex = /\w+/g;
+
+            // const tokens = input.match(wordRegex);
+            const tokens = input.split(" ");
+
+            return tokens;
+        }
+
+        function compile() {
+            const input = document.getElementById("input").value;
+            const tokens = tokenizer(input);
+            let stack = [];
+            let instructions = [];
+            console.log(tokens);
+            for (let i = tokens.length - 1; i >= 0; i--) {
+                const token = tokens[i];
+                if (!isNaN(token)) {
+                    stack.push(parseInt(token));
+                } else {
+                    const b = stack.pop();
+                    const a = stack.pop();
+                    if (token === '+') {
+                        stack.push(a + b);
+                        instructions.push(`lda ${a}`);
+                        instructions.push(`ldb ${b}`);
+                        instructions.push(`addab`);
+                    } else if (token === '-') {
+                        stack.push(a - b);
+                        instructions.push(`lda ${b}`);
+                        instructions.push(`nota`);
+                        instructions.push(`ldb ${1}`);
+                        instructions.push(`addab`);
+                        instructions.push(`mab`);
+                        instructions.push(`lda ${a}`);
+                        instructions.push(`addab`);
+                    } else if (token === '*') {
+                        stack.push(a * b);
+                        if (a > b) {
+                            instructions.push(`lda ${a}`);
+                            instructions.push(`ldb ${a}`);
+                            for (let i = 1; i < b; i++) {
+                                instructions.push(`addab`);
+                            }
+                        } else {
+                            instructions.push(`lda ${b}`);
+                            instructions.push(`ldb ${b}`);
+                            for (let i = 1; i < a; i++) {
+                                instructions.push(`addab`);
+                            }
+                        }
+                    } else if (token === '/') {
+                        if (b % 2 === 0) {
+                            stack.push(a / b);
+                            instructions.push(`lda ${a}`);
+                            instructions.push(`div ${b}`);
+                            return;
+                        }
+                    }
+                }
+            }
+            document.getElementById("output").innerText = "outcome: " + stack;
+            document.getElementById("instruction_list").innerText = instructions.join(",\n");
+        }
+
+        compile();
+
+    </script>
+    
+</body>
+</html>

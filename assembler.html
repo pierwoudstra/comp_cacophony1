@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>assembler</title>
+    <style>
+        body { 
+            display: flex;
+            justify-content:space-evenly;
+            align-items:center;
+            flex-direction: column;
+        }
+
+        table {
+            border: 1px solid black;
+        }
+
+        td {
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+
+    <table style="font-size: 1vw">
+        <tr>
+            <th>instructions:</th>
+            <th>function:</th>
+        </tr>
+        <tr><td>lda #value</td><td>A ← value</td></tr>
+        <tr><td>ldb #value</td><td>B ← value</td></tr>
+        <tr><td>shla</td><td>A ← A << 1</td></tr>
+        <tr><td>shra</td><td>A ← A >> 1</td></tr>
+        <tr><td>mab</td><td>B ← A</td></tr>
+        <tr><td>addab</td><td>A ← A + B</td></tr>
+        <tr><td>nota</td><td>A ← ¬A</td></tr>
+        <tr><td>js #value</td><td>PC ← value</td></tr>
+    </table>
+
+
+    <br>
+    <p>assembly input (comma seperated): </p>
+    <input type="text" id="asm-input" size="50" value="lda 5, ldb 3, addab, shla, nota, js 2">
+    <br><br>
+    <button type="button" onclick="assemble()" style="color: blue">assemble program</button>
+    <br><br>
+    <table style="font-size: 2vw; width: 50%; text-align: center">
+        <tr>
+            <td><p id="cntr"></p></td>
+            <td><p id="output"></p></td>
+            <td><p id="output2"></p></td>
+        </tr>
+    </table>
+
+    <script>
+
+        function toBinary(integer, withPaddingLength) {
+            let str = integer.toString(2);
+            return str.padStart(withPaddingLength, "0");
+        }
+
+        function toHex(integer, withPaddingLength) {
+            let str = integer.toString(16);
+            return str;
+        }
+
+        function assemble() {
+            const instruction_types = {
+                "lda": 0x0,
+                "ldb": 0x1,
+                "shla": 0x2,
+                "shra": 0x3,
+                "mab": 0x4,
+                "addab": 0x5,
+                "nota": 0x6,
+                "js": 0x7
+            };
+            const input = document.getElementById("asm-input").value;
+            let assembled_instructions = [];
+            const instructions = input.split(",").map(x => x.trim());
+            document.getElementById("output").innerText = instructions.join("\n");
+            for (let i = 0; i < instructions.length; i++) {
+                let instruction_type;
+                let immediate_value;
+                let instruction = instructions[i];
+                instruction = instruction.toLowerCase();
+                for (let i = 0; i < instruction.length; i++) {
+                    if (instruction.split(" ")[0] === "lda") {
+                        instruction_type = instruction_types["lda"];
+                        immediate_value = instruction.split(" ")[1];
+                        assembled_instructions.push(toHex(instruction_type, 3) + toHex(parseInt(immediate_value), 2));
+                        break;
+                    }
+                    if (instruction.split(" ")[0] === "ldb") {
+                        instruction_type = instruction_types["ldb"];
+                        immediate_value = instruction.split(" ")[1];
+                        assembled_instructions.push(toHex(instruction_type, 3) + toHex(parseInt(immediate_value), 2));
+                        break;
+                    }
+                    if (instruction.split(" ")[0] === "shla") {
+                        instruction_type = instruction_types["shla"];
+                        assembled_instructions.push(toHex(instruction_type, 3) + toHex(0, 2));
+                        break;
+                    }
+                    if (instruction.split(" ")[0] === "shra") {
+                        instruction_type = instruction_types["shra"];
+                        assembled_instructions.push(toHex(instruction_type, 3) + toHex(0, 2));
+                        break;
+                    }
+                    if (instruction.split(" ")[0] === "mab") {
+                        instruction_type = instruction_types["mab"];
+                        assembled_instructions.push(toHex(instruction_type, 3) + toHex(0, 2));
+                        break;
+                    }
+                    if (instruction.split(" ")[0] === "addab") {
+                        instruction_type = instruction_types["addab"];
+                        assembled_instructions.push(toHex(instruction_type, 3) + toHex(0, 2));
+                        break;
+                    }
+                    if (instruction.split(" ")[0] === "nota") {
+                        instruction_type = instruction_types["nota"];
+                        assembled_instructions.push(toHex(instruction_type, 3) + toHex(0, 2));
+                        break;
+                    }
+                    if (instruction.split(" ")[0] === "js") {
+                        instruction_type = instruction_types["js"];
+                        immediate_value = instruction.split(" ")[1];
+                        assembled_instructions.push(toHex(instruction_type, 3) + toHex(parseInt(immediate_value), 2));
+                        break;
+                    }
+                }
+
+            }
+            let numbers = [];
+            for (let i = 0; i < assembled_instructions.length; i++) {
+                numbers.push(i);
+            }
+            document.getElementById("cntr").innerText = numbers.join("\n");
+            assembled_instructions = assembled_instructions.join(",\n");
+            document.getElementById("output2").innerText = assembled_instructions;
+        }
+
+        assemble();
+
+    </script>
+    
+</body>
+</html>
